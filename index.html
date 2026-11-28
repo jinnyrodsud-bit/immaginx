@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#6855B0">
+  <meta name="description" content="Imagine City: คืนสุดท้ายก่อนสีจะหายไป">
+
+  <title>Imagine City: คืนสุดท้ายก่อนสีจะหายไป</title>
+
+  <!-- เชื่อมต่อ CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <main id="game">
+
+    <!-- =========================
+         หน้าเริ่มเกม
+    ========================== -->
+    <section id="intro" class="screen active">
+
+      <img
+  id="introImage"
+  src="intro.gif"
+  alt="Imagine City"
+>
+
+      <div class="intro-content">
+  <button type="button" onclick="startGame()">
+    เริ่มออกเดินทาง
+  </button>
+</div>
+
+    </section>
+
+
+    <!-- =========================
+         หน้าฉากและคำถาม
+    ========================== -->
+    <section id="story" class="screen">
+
+      <div class="top-bar">
+        <span id="chapterTitle"></span>
+        <span id="progress"></span>
+      </div>
+
+      <div class="scene-image">
+        <img
+          id="sceneImage"
+          src=""
+          alt="ภาพเหตุการณ์ใน Imagine City"
+        >
+      </div>
+
+      <div class="story-content">
+
+        <h2 id="sceneTitle"></h2>
+
+        <p id="sceneDescription"></p>
+
+        <div id="choices" class="choices">
+          <!-- JavaScript จะสร้างตัวเลือกตรงนี้ -->
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         หน้าบัตรผ่านนักเดินทาง
+    ========================== -->
+    <section id="passport" class="screen">
+
+      <div class="passport-content">
+
+        <h1>ประตูสุดท้าย</h1>
+
+        <h2>บัตรผ่านนักเดินทาง</h2>
+
+        <p>
+          กรอกข้อมูลเท่าที่สะดวก
+          ข้อไหนไม่อยากตอบสามารถข้ามได้
+        </p>
+
+        <form id="passportForm">
+
+          <label for="nickname">ชื่อเล่น</label>
+          <input
+            type="text"
+            id="nickname"
+            name="nickname"
+            placeholder="ชื่อเล่นของเธอ"
+          >
+
+          <label for="school">ตอนนี้เรียนอยู่ชั้นไหน</label>
+          <select id="school" name="school">
+            <option value="">เลือกคำตอบ</option>
+            <option>ม.4</option>
+            <option>ม.5</option>
+            <option>ม.6</option>
+            <option>ปวช.</option>
+            <option>ปวส.</option>
+            <option>อื่น ๆ</option>
+          </select>
+
+          <label for="study">เรียนสายอะไรอยู่</label>
+          <select id="study" name="study">
+            <option value="">เลือกคำตอบ</option>
+            <option>ศิลป์-คำนวณ</option>
+            <option>ศิลป์-ภาษา</option>
+            <option>วิทย์-คณิต</option>
+            <option>สายอาชีพ</option>
+            <option>อื่น ๆ</option>
+          </select>
+
+          <label for="province">อยู่จังหวัดอะไร</label>
+          <input
+            type="text"
+            id="province"
+            name="province"
+            placeholder="จังหวัด"
+          >
+
+          <label for="source">รู้จักคณะนี้จากที่ไหน</label>
+          <select id="source" name="source">
+            <option value="">เลือกคำตอบ</option>
+            <option>Facebook</option>
+            <option>Instagram</option>
+            <option>TikTok</option>
+            <option>เพื่อนหรือรุ่นพี่</option>
+            <option>ครูแนะแนว</option>
+            <option>งานกิจกรรม</option>
+            <option>อื่น ๆ</option>
+          </select>
+
+          <label>
+            เลือกคณะโดยดูจากอะไรมากที่สุด (เลือกได้ 2 ข้อ)
+          </label>
+
+          <div id="factorChoices" class="checkbox-list">
+
+            <label>
+              <input type="checkbox" name="factor" value="ค่าเทอม">
+              ค่าเทอม
+            </label>
+
+            <label>
+              <input type="checkbox" name="factor" value="ทุนการศึกษา">
+              ทุนการศึกษา
+            </label>
+
+            <label>
+              <input type="checkbox" name="factor" value="ชื่อเสียงมหาวิทยาลัย">
+              ชื่อเสียงมหาวิทยาลัย
+            </label>
+
+            <label>
+              <input type="checkbox" name="factor" value="อาชีพหลังเรียนจบ">
+              อาชีพหลังเรียนจบ
+            </label>
+
+            <label>
+              <input type="checkbox" name="factor" value="ผลงานของรุ่นพี่">
+              ผลงานของรุ่นพี่
+            </label>
+
+            <label>
+              <input type="checkbox" name="factor" value="การเดินทาง">
+              การเดินทาง
+            </label>
+
+            <label>
+              <input type="checkbox" name="factor" value="ความชอบของตัวเอง">
+              ความชอบของตัวเอง
+            </label>
+
+            <label>
+              <input type="checkbox" name="factor" value="ผู้ปกครองสนับสนุน">
+              ผู้ปกครองสนับสนุน
+            </label>
+
+          </div>
+
+
+          <label for="stage">
+            ตอนนี้อยู่ขั้นไหนของการเลือกคณะ
+          </label>
+
+          <select id="stage" name="stage">
+            <option value="">เลือกคำตอบ</option>
+            <option>เพิ่งเริ่มหาข้อมูล</option>
+            <option>กำลังเปรียบเทียบหลายที่</option>
+            <option>ตั้งใจสมัครแล้ว</option>
+            <option>รอผลสอบที่อื่นก่อน</option>
+          </select>
+
+
+          <label for="experience">
+            เคยทำงานสร้างสรรค์อะไรมาบ้าง
+          </label>
+
+          <select id="experience" name="experience">
+            <option value="">เลือกคำตอบ</option>
+            <option>วาดรูป</option>
+            <option>ออกแบบ</option>
+            <option>ตัดต่อวิดีโอ</option>
+            <option>ทำเกม</option>
+            <option>จัดกิจกรรม</option>
+            <option>ถ่ายคอนเทนต์</option>
+            <option>ยังไม่เคยเลย</option>
+          </select>
+
+
+          <label for="contact">
+            อยากรับข่าวสารของคณะทางไหน
+          </label>
+
+          <select id="contact" name="contact">
+            <option value="">เลือกคำตอบ</option>
+            <option>LINE</option>
+            <option>อีเมล</option>
+            <option>Facebook</option>
+            <option>Instagram</option>
+            <option>โทรศัพท์</option>
+          </select>
+
+
+          <button type="button" onclick="showResult()">
+            ส่งบัตรผ่าน
+          </button>
+
+          <button
+            type="button"
+            class="secondary"
+            onclick="showResult()"
+          >
+            ข้ามไปก่อน
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         หน้าผลลัพธ์
+    ========================== -->
+    <section id="result" class="screen">
+
+      <div class="result-content">
+
+        <p>ฉากจบ</p>
+
+        <h1>เธอคือนักเดินทางแบบไหน</h1>
+
+        <img
+          id="resultImage"
+          src=""
+          alt="ตัวละครผลลัพธ์"
+        >
+
+        <h2 id="resultTitle"></h2>
+
+        <p id="resultDescription"></p>
+
+
+        <div class="result-info">
+
+          <h3>อาชีพที่เกี่ยวข้อง</h3>
+
+          <p id="resultJobs"></p>
+
+          <h3>สาขาที่เรียนได้</h3>
+
+          <p id="resultMajor"></p>
+
+        </div>
+
+
+        <div id="districtResult"></div>
+
+
+        <button type="button" onclick="restartGame()">
+          เล่นอีกครั้ง
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- เชื่อมต่อ JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
